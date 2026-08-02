@@ -1,0 +1,123 @@
+{
+  "hakurei_reimu": {
+    "display_name": "Hakurei Reimu",
+    "high": [
+      "The red bow + hair tubes combination is close to the reference; change the hair ornament or use a different color scheme.",
+      "The red/white shrine-maiden outfit and sleeve shape are highly similar; adjust sleeves, skirt length, or add distinctive patterns.",
+      "Overall composition is close to Reimu's official standing art; revise the hair silhouette or pose."
+    ],
+    "medium": [
+      "Touhou Project shrine-maiden elements are present; avoid combining Reimu's signature red bow + hair tubes at the same time."
+    ]
+  },
+  "kirisame_marisa": {
+    "display_name": "Kirisame Marisa",
+    "high": [
+      "Black-and-white witch hat + golden long hair combination is similar; change the hat shape or hair color.",
+      "Black-and-white apron-style skirt + puffy sleeves combination is close; adjust the outfit structure.",
+      "Broom / magic-prop pose is close to Marisa's typical look; change the prop or action."
+    ],
+    "medium": [
+      "Witch elements stacked with black-and-white coloring; reduce overlap with Marisa's signature combination."
+    ]
+  },
+  "remilia_scarlet": {
+    "display_name": "Remilia Scarlet",
+    "high": [
+      "Pink mob cap + bat-wing ornaments combination is highly similar; change the headwear or wing shape.",
+      "Blue hair / red eyes / gothic-lolita dress combination is close; adjust colors and skirt shape.",
+      "Overall young-lady vampire vibe is close to the reference; revise hair and accessories."
+    ],
+    "medium": [
+      "Vampire + gothic-lolita elements overlap Remilia's traits; differentiate headwear and colors."
+    ]
+  },
+  "flandre_scarlet": {
+    "display_name": "Flandre Scarlet",
+    "high": [
+      "Colorful crystal/wings elements are close to Flandre's typical traits; change wing design or colors.",
+      "Mob cap + blonde hair + red eyes combination is similar; adjust hair ornament and eye color.",
+      "Destructive loli silhouette is close to the reference; revise the overall silhouette."
+    ],
+    "medium": [
+      "Scarlet sisters share many elements; avoid hitting Flandre-unique traits (e.g. crystal) at the same time."
+    ]
+  },
+  "izayoi_sakuya": {
+    "display_name": "Izayoi Sakuya",
+    "high": [
+      "Silver twin braids + maid headdress combination is close; change hairstyle or headwear.",
+      "Classic maid apron and sleeve shape are highly similar; adjust apron shape and colors.",
+      "Knives / clock symbols associated with Sakuya are prominent; replace the props."
+    ],
+    "medium": [
+      "Maid outfit is a common base element; focus on avoiding Sakuya's signature silver braids combination."
+    ]
+  },
+  "patchouli_knowledge": {
+    "display_name": "Patchouli Knowledge",
+    "high": [
+      "Purple long hair + mob cap + striped pajama-like dress combination is close.",
+      "Books / magic-circle props resemble Patchouli's typical look; change props or circle design.",
+      "Frail mage vibe is close to the reference; adjust outfit patterns and colors."
+    ],
+    "medium": [
+      "Purple mage elements are common; avoid Patchouli's signature mob cap + striped dress at the same time."
+    ]
+  },
+  "konpaku_youmu": {
+    "display_name": "Konpaku Youmu",
+    "high": [
+      "Short silver hair + green vest + dual swords combination is close; change weapons or outfit colors.",
+      "Floating hitodama (spirit orbs) are strongly associated with Youmu; adjust or remove them.",
+      "Samurai attendant look is similar to the reference; revise hairstyle and scabbard design."
+    ],
+    "medium": [
+      "Spirit attendant + dual blades is a common combo; avoid Youmu's signature green vest + hitodama together."
+    ]
+  },
+  "kochiya_sanae": {
+    "display_name": "Kochiya Sanae",
+    "high": [
+      "Green hair + snake/frog hair ornament + shrine-maiden outfit combination is close.",
+      "Sanae's signature armpit / gohei elements are similar; change hair ornaments or props.",
+      "Overall modern shrine-maiden look is close to the reference; adjust colors and skirt structure."
+    ],
+    "medium": [
+      "Shrine maiden is a base element; avoid repeating Sanae's signature green hair + frog/snake ornament combo."
+    ]
+  },
+  "alice_margatroid": {
+    "display_name": "Alice Margatroid",
+    "high": [
+      "Blonde drill curls / twin tails + blue-and-white dress combination is close.",
+      "Doll / loli-mage prop elements are prominent; change props or hairstyle.",
+      "Gothic-lolita skirt shape is similar to the reference; adjust frill and ribbon placement."
+    ],
+    "medium": [
+      "Blonde loli mage is common; avoid Alice's signature curl hair + doll elements at the same time."
+    ]
+  },
+  "hatsune_miku": {
+    "display_name": "Hatsune Miku",
+    "high": [
+      "Aqua/turquoise twintails + tie elements are highly similar; change hair color or style.",
+      "Arm sleeves / digital mic and other VOCALOID symbols are prominent; replace or redesign them.",
+      "Overall silhouette is close to official Miku standing art; adjust hair length and outfit structure."
+    ],
+    "medium": [
+      "Twintails are a common element; focus on avoiding turquoise twin tails + necktie/arm-sleeve combo together."
+    ]
+  },
+  "artoria_pendragon_(fate)": {
+    "display_name": "Artoria Pendragon (Fate)",
+    "high": [
+      "Blonde ahoge + blue-and-white knight dress/armor combination is close; change armor patterns.",
+      "Excalibur / holy-sword elements are prominent; replace the weapon design.",
+      "Overall Saber vibe is close to the reference; adjust hair ornaments and cape structure."
+    ],
+    "medium": [
+      "Knight + blonde hair is a common combo; avoid Saber's signature ahoge + blue-and-white armor together."
+    ]
+  }
+}

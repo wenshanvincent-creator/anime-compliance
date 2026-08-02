@@ -1,0 +1,1 @@
+"""Anime compliance detection package."""

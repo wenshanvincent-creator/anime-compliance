@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+.cursor/
+artifacts/
+data/splits/
+data/characters/          # junction 挂载，不提交（见 data/README.md）
+*.faiss
+*.npy
+.DS_Store
+.env
+.env.*
+_site/
+test_img/
+reports/
+*.log
+agent-transcripts/

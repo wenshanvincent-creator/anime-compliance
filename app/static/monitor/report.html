@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creation Monitor · Risk Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/demo.css" />
+  <link rel="stylesheet" href="/static/monitor/css/monitor.css" />
+</head>
+<body class="monitor-report">
+  <div class="app">
+    <header class="header reveal">
+      <div>
+        <p class="eyebrow">Creation Monitor Alert</p>
+        <h1>Visual Similarity · Risk Hint Report</h1>
+        <p class="subtitle">Desktop capture screening · distinctive-region first · assistive hints, not legal findings</p>
+        <p class="meta-line" id="alertMeta" hidden></p>
+      </div>
+      <div class="header-meta">
+        <span class="chip" id="schemeChip">—</span>
+        <span class="chip chip-muted" id="modeChip">—</span>
+      </div>
+    </header>
+
+    <div id="loader" class="loader monitor-loader reveal" hidden>
+      <span class="loader-dots"><i></i><i></i><i></i></span>
+      <span>Loading alert report…</span>
+    </div>
+
+    <div id="errorBox" class="card monitor-error reveal" hidden>
+      <h2 id="errorTitle">Unable to show report</h2>
+      <p id="errorMessage" class="subtitle"></p>
+      <p class="meta-line">Confirm the desktop client saved the alert, or reopen the report link from the monitor.</p>
+    </div>
+
+    <div id="results" class="results-stack monitor-results" hidden>
+      <div class="card hero-status reveal">
+        <div class="status-row">
+          <div>
+            <span class="label">Risk level</span>
+            <span id="riskBadge" class="badge"></span>
+          </div>
+          <div>
+            <span class="label">Compliance / scope</span>
+            <span id="scopeBadge" class="badge"></span>
+          </div>
+          <div>
+            <span class="label">Region risk</span>
+            <span id="featureBadge" class="badge badge-muted"></span>
+          </div>
+        </div>
+        <p id="topMatch" class="top-match"></p>
+        <p id="marginLine" class="meta-line"></p>
+      </div>
+
+      <div class="card reveal artist-report" id="artistCard" hidden>
+        <div class="artist-toolbar">
+          <h2>Artist report</h2>
+        </div>
+        <p id="artistSummary" class="artist-summary"></p>
+        <div id="selectiveBanner" class="selective-banner" hidden></div>
+        <div class="artist-triple">
+          <div class="artist-col">
+            <h3>Query · region highlights</h3>
+            <div class="thumb-frame">
+              <img id="artistQueryImg" alt="Query region highlights" hidden />
+              <p class="thumb-empty" id="artistQueryEmpty">No preview</p>
+            </div>
+          </div>
+          <div class="artist-col">
+            <h3>Region hits</h3>
+            <div id="regionEvidence" class="evidence-grid"></div>
+          </div>
+          <div class="artist-col">
+            <h3>Library reference</h3>
+            <div class="thumb-frame">
+              <img id="artistRefImg" alt="Nearest reference" hidden />
+              <p class="thumb-empty" id="artistRefEmpty">No reference</p>
+            </div>
+            <p id="artistRefMeta" class="meta-line"></p>
+          </div>
+        </div>
+        <div id="actionCards" class="action-cards"></div>
+        <div id="softTipsWrap" class="soft-tips" hidden>
+          <h3>Similar regions (below alert threshold)</h3>
+          <ul id="softTipsList"></ul>
+        </div>
+        <ul class="hints hints-artist" id="outOfScopeList" hidden></ul>
+      </div>
+    </div>
+
+    <footer class="footer reveal" id="disclaimer">
+      This result is a visual-similarity assistive hint only; it is not legal advice or a determination of infringement.
+    </footer>
+  </div>
+
+  <script src="/static/monitor/js/report.js" type="module"></script>
+</body>
+</html>

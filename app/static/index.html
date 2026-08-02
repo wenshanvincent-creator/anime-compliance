@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anime Compliance · Visual Similarity Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/demo.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header reveal">
+      <div>
+        <p class="eyebrow">Anime Compliance · Demo</p>
+        <h1>Copyright Risk · Visual Similarity Screening</h1>
+        <p class="subtitle">11-character watchlist · distinctive-region first · OOD advisory only · assistive hints, not legal findings</p>
+        <p class="latency-hint" id="latencyHint">First launch warms up the model; single detect takes ~20–30s (includes anime segmentation).</p>
+      </div>
+      <div class="header-meta">
+        <span class="chip" id="schemeChip">H_finetuned</span>
+        <span class="chip chip-muted" id="modeChip">feature_first</span>
+        <span class="chip chip-muted" id="healthChip">Checking service…</span>
+      </div>
+    </header>
+
+    <nav class="tabs reveal" role="tablist">
+      <button class="tab active" data-tab="single" role="tab">Single</button>
+      <button class="tab" data-tab="batch" role="tab">Batch</button>
+      <button class="tab" data-tab="history" role="tab">History</button>
+      <button class="tab" data-tab="cases" role="tab">Cases</button>
+      <button class="tab" data-tab="guide" role="tab">Guide</button>
+    </nav>
+
+    <!-- Phase 1+2: Single -->
+    <section id="panel-single" class="panel active" role="tabpanel">
+      <div class="grid-upload">
+        <div class="card reveal">
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <div class="drop-inner">
+              <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              <p>Drop an image here, or click to browse</p>
+              <p class="drop-hint">JPG / PNG / WebP</p>
+            </div>
+            <img id="preview" class="preview" hidden alt="Preview" />
+          </div>
+          <div class="mode-switch" role="group" aria-label="Upload mode">
+            <span class="mode-label">Use case</span>
+            <label class="mode-opt">
+              <input type="radio" name="uploadMode" value="original" checked />
+              Original OC
+            </label>
+            <label class="mode-opt">
+              <input type="radio" name="uploadMode" value="doujin" />
+              Fanart ref
+            </label>
+          </div>
+          <p class="mode-hint" id="modeHint">Original mode: check whether distinctive region combos resemble watchlist characters and suggest edits.</p>
+          <button type="button" class="btn-primary" id="btnDetect" disabled>Run detect</button>
+          <button type="button" class="btn-ghost" id="btnWarmup">Warm up model</button>
+          <div class="loader" id="loader" hidden>
+            <span class="loader-dots"><i></i><i></i><i></i></span>
+            <span id="loaderText">Inferring (region split, ~20–30s)…</span>
+          </div>
+        </div>
+
+        <div id="results" class="results-stack" hidden>
+          <div class="card hero-status reveal">
+            <div class="status-row">
+              <div>
+                <span class="label">Risk level</span>
+                <span id="riskBadge" class="badge"></span>
+              </div>
+              <div>
+                <span class="label">Compliance / scope</span>
+                <span id="scopeBadge" class="badge"></span>
+              </div>
+              <div>
+                <span class="label">Region risk</span>
+                <span id="featureBadge" class="badge badge-muted"></span>
+              </div>
+            </div>
+            <p id="topMatch" class="top-match"></p>
+            <p id="marginLine" class="meta-line"></p>
+          </div>
+
+          <div class="card reveal artist-report" id="artistCard" hidden>
+            <div class="artist-toolbar">
+              <h2>Artist report</h2>
+              <button type="button" class="btn-ghost" id="btnExportReport" disabled>Export Markdown</button>
+            </div>
+            <p id="artistSummary" class="artist-summary"></p>
+            <div id="selectiveBanner" class="selective-banner" hidden></div>
+            <div class="artist-triple">
+              <div class="artist-col">
+                <h3>Query · region highlights</h3>
+                <div class="thumb-frame">
+                  <img id="artistQueryImg" alt="Query region highlights" hidden />
+                  <p class="thumb-empty" id="artistQueryEmpty">No preview</p>
+                </div>
+              </div>
+              <div class="artist-col">
+                <h3>Region hits</h3>
+                <div id="regionEvidence" class="evidence-grid"></div>
+              </div>
+              <div class="artist-col">
+                <h3>Library reference</h3>
+                <div class="thumb-frame">
+                  <img id="artistRefImg" alt="Nearest reference" hidden />
+                  <p class="thumb-empty" id="artistRefEmpty">No reference</p>
+                </div>
+                <p id="artistRefMeta" class="meta-line"></p>
+              </div>
+            </div>
+            <div id="actionCards" class="action-cards"></div>
+            <div id="softTipsWrap" class="soft-tips" hidden>
+              <h3>Similar regions (below alert threshold)</h3>
+              <ul id="softTipsList"></ul>
+            </div>
+            <ul class="hints hints-artist" id="outOfScopeList" hidden></ul>
+          </div>
+
+          <div class="card ood-stack reveal panel-collapse" id="oodCard">
+            <button type="button" class="collapse-toggle" id="oodToggle" aria-expanded="false">
+              Character scope (OOD · advisory)
+              <span class="chevron">›</span>
+            </button>
+            <div class="collapse-body" id="oodBody" hidden>
+              <div class="ood-grid" id="oodGrid"></div>
+              <ul class="reason-list" id="oodReasons"></ul>
+            </div>
+          </div>
+
+          <div class="card reveal" id="top3Card">
+            <h2>Visual anchors Top3 (reference only, not ID)</h2>
+            <div id="top3Bars"></div>
+          </div>
+
+          <div class="card reveal" id="regionalCard" hidden>
+            <h2>Region features</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Region</th><th>Character</th><th>Similarity</th></tr></thead>
+                <tbody id="regionalBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card reveal" id="forensicCard" hidden>
+            <h2>Geometry metrics</h2>
+            <div id="forensicBody"></div>
+          </div>
+
+          <div class="card reveal" id="hintsCard">
+            <h2>System notes (technical)</h2>
+            <ul class="hints" id="hintsList"></ul>
+          </div>
+
+          <div class="card panel-collapse reveal">
+            <button type="button" class="collapse-toggle" id="jsonToggle" aria-expanded="false">
+              Technical details / raw JSON
+              <span class="chevron">›</span>
+            </button>
+            <div class="collapse-body" id="jsonBody" hidden>
+              <pre class="json" id="rawJson"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 3: Batch -->
+    <section id="panel-batch" class="panel" role="tabpanel" hidden>
+      <div class="card reveal">
+        <div class="drop-zone drop-zone-sm" id="batchDrop">
+          <input type="file" id="batchInput" accept="image/*" multiple hidden />
+          <p>Select multiple images (max 20)</p>
+        </div>
+        <button type="button" class="btn-primary" id="btnBatch" disabled>Run batch</button>
+        <div class="loader" id="batchLoader" hidden><span class="loader-dots"><i></i><i></i><i></i></span><span>Batch processing…</span></div>
+        <div class="table-wrap" id="batchTableWrap" hidden>
+          <table class="batch-table">
+            <thead><tr><th>File</th><th>Scope</th><th>Risk</th><th>Top1</th><th></th></tr></thead>
+            <tbody id="batchBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 3: History -->
+    <section id="panel-history" class="panel" role="tabpanel" hidden>
+      <div class="card reveal">
+        <div class="history-toolbar">
+          <h2>Local history (last 20)</h2>
+          <button type="button" class="btn-ghost" id="btnClearHistory">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+        <p class="empty" id="historyEmpty">No records yet. A summary is saved after each single detect.</p>
+      </div>
+    </section>
+
+    <!-- Phase 3: Cases -->
+    <section id="panel-cases" class="panel" role="tabpanel" hidden>
+      <div class="card reveal">
+        <div class="cases-toolbar">
+          <h2>Eval reference cases</h2>
+          <select id="caseFilter">
+            <option value="">All types</option>
+            <option value="single">single (in-library)</option>
+            <option value="other_ip">other_ip (out-of-library)</option>
+            <option value="feature_fp_control">feature_fp_control</option>
+            <option value="negative">negative</option>
+          </select>
+        </div>
+        <div id="casesList" class="cases-list"></div>
+      </div>
+    </section>
+
+    <!-- P0: Demo guide -->
+    <section id="panel-guide" class="panel" role="tabpanel" hidden>
+      <div class="card reveal guide-card">
+        <h2>Demo guide (mentor / defense)</h2>
+        <p class="guide-lead">Full notes: <code>docs/DEMO.md</code>. One-minute talking points below.</p>
+        <h3>Product goal</h3>
+        <p>Help artists see which distinctive region combos resemble the 11 watchlist references and get edit directions — <strong>not</strong> decide “is this character X” or legal infringement.</p>
+        <h3>How to demo</h3>
+        <ol>
+          <li>Start: <code>uvicorn app.main:app --reload</code> → open home, wait for “Model ready” or click “Warm up model”.</li>
+          <li>Choose “Original OC”, upload an OC → artist report triple + action cards / soft tips.</li>
+          <li>Choose “Fanart ref”, upload fanart → hide ownership narrative; keep region reference only.</li>
+          <li>Upload other IP (e.g. Genshin) → should not show red remediation cards (precision-first).</li>
+        </ol>
+        <h3>Key metrics (recent regression)</h3>
+        <ul>
+          <li>Top1 ≈ 80%, Top3 ≈ 90.9%</li>
+          <li>Other-IP feature FP gate: 28/28 pass</li>
+          <li>IN_LIBRARY_FP is advisory only; does not block delivery</li>
+        </ul>
+        <h3>Known limits</h3>
+        <ul>
+          <li>Conservative: some true similars may only get soft tips / selective, no high alert</li>
+          <li>Weak-character Top1 still low (alice / youmu / remilia) — see FUTURE-WORK</li>
+          <li>~20–30s per image (includes rembg segmentation)</li>
+        </ul>
+        <p class="guide-disclaimer">Disclaimer: This result is a visual-similarity assistive hint only; it is not legal advice or a determination of infringement.</p>
+      </div>
+    </section>
+
+    <footer class="footer reveal" id="disclaimer">
+      This result is a visual-similarity assistive hint only; it is not legal advice or a determination of infringement. The system may return selective_reject (low confidence — human review recommended).
+    </footer>
+  </div>
+
+  <dialog id="detailDialog" class="dialog">
+    <div class="dialog-header">
+      <h3 id="dialogTitle">Detect details</h3>
+      <button type="button" class="btn-ghost" id="dialogClose">Close</button>
+    </div>
+    <pre class="json" id="dialogJson"></pre>
+  </dialog>
+
+  <script src="/static/js/demo.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+# 推理方案对比：用 scripts/06_compare_schemes.py 一次跑完全部
+#
+# 原则：
+# - A/B 为纯视觉基线（分数保持在 0~1 余弦相似度）
+# - C~F 在视觉分数上做小幅修正或秩融合，避免 min-max 把 0.84 压成 0.5
+
+schemes:
+  A_visual_hybrid:
+    name: A_visual_hybrid
+    description: "纯视觉 hybrid(centroid+max_gallery)，letterbox，不做 tag 融合"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: none
+
+  B_visual_max:
+    name: B_visual_max
+    description: "纯视觉 max_gallery（最像该角色的单张参考图），letterbox"
+    preprocess: letterbox
+    scoring_mode: max_gallery
+    fusion: none
+
+  C_attr_bonus:
+    name: C_attr_bonus
+    description: "视觉 hybrid + 属性加/扣分（保留原相似度尺度）"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: attr_bonus
+    match_bonus: 0.05
+    mismatch_penalty: 0.04
+
+  D_rrf:
+    name: D_rrf
+    description: "视觉+文本+属性 的 RRF 秩融合（不破坏视觉尺度用于展示）"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: rrf
+    rrf_k: 60
+
+  E_visual_gate:
+    name: E_visual_gate
+    description: "视觉 margin 够大则直接用视觉；否则仅对 Top5 做属性加扣分"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: visual_gate
+    gate_margin: 0.025
+    match_bonus: 0.06
+    mismatch_penalty: 0.05
+
+  F_max_distinctive:
+    name: F_max_distinctive
+    description: "max_gallery + 角色独有 tag 文本加分（减弱魔法/画风等泛化元素）"
+    preprocess: letterbox
+    scoring_mode: max_gallery
+    fusion: distinctive_bonus
+    text_bonus: 0.06
+
+  G_knn_gallery:
+    name: G_knn_gallery
+    description: "Top50 参考图加权投票（对 margin 极小的难例有时更稳）"
+    preprocess: letterbox
+    scoring_mode: knn_gallery
+    knn_neighbors: 50
+    fusion: none
+
+  H_finetuned:
+    name: H_finetuned
+    description: "微调 CLIP + 纯图像 gallery（与 query 一致）"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: none
+    artifacts_dir: artifacts/finetuned
+    encoder:
+      checkpoint: artifacts/finetuned_clip/model.pt
+
+  I_finetuned_multimodal:
+    name: I_finetuned_multimodal
+    description: "同 H（别名）；gallery 均为 85%图+15%tag"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: none
+    artifacts_dir: artifacts/finetuned
+    encoder:
+      checkpoint: artifacts/finetuned_clip/model.pt
+
+  J_finetuned_imgonly:
+    name: J_finetuned_imgonly
+    description: "微调 CLIP + gallery 纯图像（与 H 对照）"
+    preprocess: letterbox
+    scoring_mode: hybrid
+    hybrid_alpha: 0.35
+    fusion: none
+    artifacts_dir: artifacts/finetuned_imgonly
+    encoder:
+      checkpoint: artifacts/finetuned_clip/model.pt

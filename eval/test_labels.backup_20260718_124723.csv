@@ -1,0 +1,92 @@
+image_path,expected_character,case_type,expect_composite,expect_implicated,enabled,needs_review,label_source,notes
+test_img/alice_margatroid/al(1).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(2).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(3).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(4).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(5).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(1).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(2).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(3).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(4).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(5).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/composite(1).png,hatsune_miku,composite,true,hatsune_miku;artoria_pendragon_(fate),FALSE,false,manual,composite paused 2026-07-07
+test_img/composite(2).png,konpaku_youmu,composite,true,konpaku_youmu;flandre_scarlet,FALSE,false,manual,composite paused 2026-07-07
+test_img/composite(3).png,kirisame_marisa,composite,true,kirisame_marisa;izayoi_sakuya,FALSE,false,manual,composite paused 2026-07-07
+test_img/composite(4).png,kirisame_marisa,composite,true,kirisame_marisa;remilia_scarlet,FALSE,false,manual,composite paused 2026-07-07
+test_img/composite(5).png,konpaku_youmu,composite,true,hakurei_reimu;konpaku_youmu,FALSE,false,manual,composite paused 2026-07-07
+test_img/flandre_scarlet/f(1).png,flandre_scarlet,single,false,,true,false,auto_folder,
+test_img/flandre_scarlet/f(2).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(3).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(4).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(5).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (1).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (2).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (3).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (4).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h(5).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(1).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(2).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(3).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(4).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(5).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(1).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(2).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(3).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(4).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(5).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(1).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(2).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(3).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(4).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(5).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(1).jpg,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(2).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(3).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(4).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(5).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(1).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(2).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(3).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(4).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(5).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/negative (1).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,昔涟-库外IP
+test_img/negative (2).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,雷电将军-库外IP
+test_img/negative (3).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,霞蝶-库外IP
+test_img/patchouli_knowledge/pat(1).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(2).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(3).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(4).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(5).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(1).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(2).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(3).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(4).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(5).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/negative(10).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(11).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(12).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(13).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(14).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(15).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(16).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(17).jpeg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(18).webp,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(19).webp,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(20).jpeg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(21).webp,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(22).webp,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(23).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(24).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(25).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(26).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(27).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(28).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(29).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(30).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(4).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(5).webp,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(6).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(7).webp,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(8).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative(9).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)
+test_img/negative.jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_far_ood (not near-library)

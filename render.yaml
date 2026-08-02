@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: anime-compliance
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: RUNTIME_REPO_ID
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: HF_ENDPOINT
+        value: https://hf-mirror.com

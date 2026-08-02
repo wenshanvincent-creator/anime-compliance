@@ -1,0 +1,148 @@
+characters_dir: data/characters
+ood_training:
+  enabled: true
+  class_name: _ood
+  dir: data/characters/_ood
+  reject_threshold: 0.45
+ood_binary:
+  enabled: true
+  artifact_dir: artifacts/ood_binary
+  reject_threshold: 0.71
+ood_gallery:
+  enabled: true
+  artifact_dir: artifacts/ood_gallery
+  reject_min_similarity: 0.9
+  reject_min_margin: 0.05
+feature_first:
+  enabled: false
+  ood_gates_features: true
+  ood_advisory_only: false
+  regional_risk_dominates: true
+selective_classification:
+  enabled: true
+  min_visual_margin: 0.05
+  require_unique_combination: true
+  reject_feature_risk_statuses:
+  - medium
+  apply_when_out_of_library: true
+images_subdir: images
+metadata_filename: metadata.jsonl
+split:
+  gallery_ratio: 0.88
+  seed: 42
+encoder:
+  backend: open_clip
+  model_name: ViT-B-32
+  pretrained: openai
+  image_size: 224
+  preprocess: letterbox
+index:
+  top_k: 3
+  use_faiss: true
+scoring:
+  mode: hybrid
+  hybrid_alpha: 0.35
+  knn_neighbors: 30
+  low_confidence_margin: 0.02
+tag_rerank:
+  enabled: false
+inference:
+  scheme: H_finetuned
+feature_risk:
+  enabled: true
+  regional_thresholds:
+    hair: 0.9
+    face: 0.9
+    eyes: 0.9
+    upper: 0.88
+    lower: 0.94
+  regional_similarity_floor: 0.82
+  generic_regions:
+  - lower
+  generic_region_weight: 0.3
+  high_value_regions:
+  - hair
+  - face
+  - eyes
+  - upper
+  high_feature_similarity_floor: 0.9
+  min_distinctive_hits_for_medium: 2
+  single_hit_alarm_threshold: 0.95
+  enable_single_hit_alarm: true
+forensic_features:
+  enabled: true
+  references_path: artifacts/forensic/character_references.json
+  min_core_for_high: 3
+  min_core_for_medium: 2
+  regional_high_min_features: 3
+  late_fusion:
+    mode: late
+    high_requires_both: true
+    keep_regional_high_when_unique: true
+  judicial_defaults:
+    tear_mole_y_px:
+      risk_delta: 5.0
+      safe_delta: 8.0
+    eye_highlight_angle_deg:
+      risk_delta: 12.0
+      safe_delta: 15.0
+    jaw_curvature:
+      risk_delta: 0.05
+      safe_delta: 0.08
+    hair_tip_arc_deg:
+      risk_delta: 10.0
+      safe_delta: 12.0
+    hair_parting_angle_deg:
+      risk_delta: 15.0
+      safe_delta: 20.0
+    pattern_density:
+      risk_delta: 0.05
+      safe_delta: 0.08
+    decoration_offset_px:
+      risk_delta: 3.0
+      safe_delta: 5.0
+generic_filter:
+  enabled: true
+  theme_probe_floor: 0.26
+  generic_probe_floor: 0.24
+  distinctive_margin: 0.02
+composite_trigger:
+  enabled: false
+ood:
+  enabled: true
+  mode: conservative
+  min_nearest_gallery_similarity: 0.8
+  gallery_anchor_similarity: 0.96
+  nearest_mismatch_min_top1: 0.8
+  nearest_mismatch_min_nearest: 0.8
+  conflict_min_visual_score: 0.82
+  long_over_twin_margin: 0.015
+  min_vocaloid_probe: 0.2
+  min_twintails_probe: 0.22
+  conservative_structural_score_floor: 0.85
+  conservative_structural_mismatch_min: 1
+  conservative_structural_attrs:
+  - hair_length
+  - hair_color
+  weapon_probe_threshold: 0.21
+  kimono_probe_threshold: 0.21
+  wings_probe_threshold: 0.21
+  character_conflicts:
+    hatsune_miku:
+      must_have_high:
+      - twintails
+      min_tag_score: 0.22
+segmentation:
+  model: isnet-anime
+risk:
+  default_high: 0.82
+  default_medium: 0.72
+artifacts_dir: artifacts
+gallery:
+  multimodal_alpha: 1.0
+finetune:
+  tag_loss_weight: 0.3
+  hard_neg_weight: 0.25
+  hard_neg_margin: 0.35
+  epochs: 4
+  batch_size: 16

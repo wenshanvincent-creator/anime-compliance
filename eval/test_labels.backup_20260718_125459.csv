@@ -1,0 +1,142 @@
+image_path,expected_character,case_type,expect_composite,expect_implicated,enabled,needs_review,label_source,notes
+test_img/alice_margatroid/al(1).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(2).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(3).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(4).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/alice_margatroid/al(5).png,alice_margatroid,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(1).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(2).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(3).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(4).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/artoria_pendragon_(fate)/ar(5).png,artoria_pendragon_(fate),single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(1).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(2).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(3).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(4).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/flandre_scarlet/f(5).png,flandre_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (1).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (2).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (3).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h (4).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hakurei_reimu/h(5).png,hakurei_reimu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(1).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(2).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(3).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(4).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/hatsune_miku/ha(5).png,hatsune_miku,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(1).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(2).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(3).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(4).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/izayoi_sakuya/iza(5).png,izayoi_sakuya,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(1).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(2).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(3).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(4).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kirisame_marisa/kiri(5).png,kirisame_marisa,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(1).jpg,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(2).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(3).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(4).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/kochiya_sanae/k(5).png,kochiya_sanae,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(1).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(2).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(3).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(4).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/konpaku_youmu/kon(5).png,konpaku_youmu,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(1).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(2).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(3).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(4).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/patchouli_knowledge/pat(5).png,patchouli_knowledge,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(1).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(2).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(3).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(4).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/remilia_scarlet/rem(5).png,remilia_scarlet,single,FALSE,,TRUE,FALSE,auto_folder,
+test_img/composite(1).png,_none_,composite,TRUE,,TRUE,FALSE,auto_folder,composite_needs_implicated_review
+test_img/composite(2).png,_none_,composite,TRUE,,TRUE,FALSE,auto_folder,composite_needs_implicated_review
+test_img/composite(3).png,_none_,composite,TRUE,,TRUE,FALSE,auto_folder,composite_needs_implicated_review
+test_img/composite(4).png,_none_,composite,TRUE,,TRUE,FALSE,auto_folder,composite_needs_implicated_review
+test_img/composite(5).png,_none_,composite,TRUE,,TRUE,FALSE,auto_folder,composite_needs_implicated_review
+test_img/negative (1).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (10).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (11).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (12).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (13).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (14).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (15).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (16).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (17).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (18).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (19).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (2).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (20).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (21).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (22).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (23).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (24).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (25).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (26).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (27).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (28).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (29).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (3).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (30).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (4).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (5).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (6).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (7).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (8).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/negative (9).jpg,_none_,negative,FALSE,,TRUE,FALSE,manual,landscape_negative (far non-character)
+test_img/other_ip (1).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (2).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (3).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (4).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (5).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (6).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (7).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (8).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (9).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (10).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (11).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (12).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (13).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (14).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (15).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (16).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (17).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (18).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (19).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (20).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (21).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (22).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (23).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (24).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (25).png,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (26).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (27).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (28).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (29).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (30).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (31).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (32).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (33).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (34).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (35).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (36).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (37).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (38).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (39).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (40).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (41).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (42).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (43).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (44).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (45).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (46).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (47).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (48).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (49).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (50).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)
+test_img/other_ip (51).jpg,_none_,other_ip,FALSE,,TRUE,FALSE,manual,other_ip_character (far-OOD)

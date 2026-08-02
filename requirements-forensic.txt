@@ -1,0 +1,8 @@
+# Optional dependencies for Phase 1 forensic features (28-point anime landmarks)
+# Install after base requirements.txt:
+#   pip install -r requirements-forensic.txt
+# 首次加载会从 Hugging Face 拉 yolov3 + hrnetv2 权重；国内可设：
+#   $env:HF_ENDPOINT='https://hf-mirror.com'
+anime-face-detector>=0.0.5
+ultralytics>=8.0.0
+opencv-python-headless>=4.8.0

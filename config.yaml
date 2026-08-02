@@ -1,0 +1,192 @@
+# 数据根目录（11 个角色文件夹）
+# 本地 junction → model_training/characters（11 角色 + _ood 库外训练类）
+characters_dir: "data/characters"
+
+# 库外角色训练类（导师方案：12 类微调，索引仍仅 11 库内）
+ood_training:
+  enabled: true
+  class_name: "_ood"
+  dir: "data/characters/_ood"
+  reject_threshold: 0.45
+
+# 冻结 11 类 CLIP embedding + 独立 OOD 二分类头（不改动 model.pt）
+ood_binary:
+  enabled: true
+  artifact_dir: artifacts/ood_binary
+  reject_threshold: 0.71   # 扫阈结果：0.71 → FP=15 与无头基线持平；0.48 → FP=20
+
+# _ood 参考库 FAISS（gallery-based OOD，不动 CLIP 权重）
+ood_gallery:
+  enabled: true
+  artifact_dir: artifacts/ood_gallery
+  reject_min_similarity: 0.90    # _ood 最近邻下限
+  reject_min_margin: 0.05        # 须比库内最近邻高出此 margin 才拒识（扫参：FP=16）
+
+# 特征优先（画师场景）：风险与修改建议以部位/几何独创特征为准
+# OOD / 视觉 Top1 仅作参考锚点，不拦截特征报告；同人图测「是否库内角色」无意义
+feature_first:
+  enabled: true
+  ood_gates_features: false   # false=库外仍输出 exceeded_features / 修改建议
+  ood_advisory_only: true     # OOD 写入 ood.*，不因 is_unknown 强制 risk=low
+  # 部位组合唯一且达 high 时，风险以部位为准（几何未双路径确认不降级、不误 selective）
+  regional_risk_dominates: true
+
+# selective classification：低置信度主动放弃（非几何 abstain）
+selective_classification:
+  enabled: true
+  min_visual_margin: 0.05
+  require_unique_combination: true
+  reject_feature_risk_statuses: ["medium"]
+  # feature_first 下：即使 OOD 判库外，只要存在部位证据仍可 selective_reject
+  apply_when_out_of_library: true
+
+images_subdir: "images"
+metadata_filename: "metadata.jsonl"
+
+# gallery=入库参考图, query=评测/模拟上传
+split:
+  gallery_ratio: 0.88
+  seed: 42
+
+# 编码器: open_clip 或 mobilenet（与现有 extract_features.py 一致）
+encoder:
+  backend: "open_clip"
+  model_name: "ViT-B-32"
+  pretrained: "openai"
+  image_size: 224
+  preprocess: letterbox    # letterbox | default（生成图/非标准构图建议 letterbox）
+
+# 检索
+index:
+  top_k: 3
+  use_faiss: true
+
+# 角色打分：centroid 对同人/生成图易混淆，建议 hybrid 或 max_gallery
+scoring:
+  mode: hybrid          # centroid | max_gallery | hybrid | knn_vote
+  hybrid_alpha: 0.35    # hybrid 模式下 centroid 权重（越小越依赖单张参考图）
+  knn_neighbors: 30
+  low_confidence_margin: 0.02
+
+# 用数据集 tag + CLIP 文本分支纠正生成图/OOD 输入（推荐通过 --scheme 选择，见 configs/schemes.yaml）
+tag_rerank:
+  enabled: false
+
+inference:
+  scheme: H_finetuned
+
+# 独创特征风险（主路径：按部位 CLIP 相似度，不用整体角色分报警）
+# 当前 regional/centroids.npy 默认含 hair/upper/lower；扩展 face/eyes 后需重建：
+#   python scripts/10_build_regional_index.py --artifacts-dir artifacts/finetuned
+feature_risk:
+  enabled: true
+  # 2026-07-14 P1 A/B：从过严点回摆，目标外 IP 不升误报、库内恢复部分行动卡
+  regional_thresholds:
+    hair: 0.90
+    face: 0.90
+    eyes: 0.90
+    upper: 0.88
+    lower: 0.94
+  regional_similarity_floor: 0.82
+  generic_regions: [lower]
+  generic_region_weight: 0.3
+  high_value_regions: [hair, face, eyes, upper]
+  high_feature_similarity_floor: 0.90
+  # 仍以同角色多部位为主；单部位仅极高相似才报警
+  min_distinctive_hits_for_medium: 2
+  single_hit_alarm_threshold: 0.95
+  enable_single_hit_alarm: true
+
+# Phase 1 法医级特征筛查（通用过滤 + 部位 CLIP + 面部几何）
+forensic_features:
+  enabled: true
+  references_path: "artifacts/forensic/character_references.json"
+  min_core_for_high: 3
+  min_core_for_medium: 2
+  regional_high_min_features: 3
+  late_fusion:
+    mode: late
+    high_requires_both: true
+    # 与 feature_first.regional_risk_dominates 配合：部位 unique high 保留 high
+    keep_regional_high_when_unique: true
+  judicial_defaults:
+    tear_mole_y_px:
+      risk_delta: 5.0
+      safe_delta: 8.0
+    eye_highlight_angle_deg:
+      risk_delta: 12.0
+      safe_delta: 15.0
+    jaw_curvature:
+      risk_delta: 0.05
+      safe_delta: 0.08
+    hair_tip_arc_deg:
+      risk_delta: 10.0
+      safe_delta: 12.0
+    hair_parting_angle_deg:
+      risk_delta: 15.0
+      safe_delta: 20.0
+    pattern_density:
+      risk_delta: 0.05
+      safe_delta: 0.08
+    decoration_offset_px:
+      risk_delta: 3.0
+      safe_delta: 5.0
+
+generic_filter:
+  enabled: true
+  theme_probe_floor: 0.26
+  generic_probe_floor: 0.24
+  distinctive_margin: 0.02
+
+# 复合触发：暂时关闭（precision-first，案例支撑弱）
+composite_trigger:
+  enabled: false
+
+# 库外拒识（2026-07-06 放松：回归 IN_LIBRARY_FP=29 → 目标降低误拒）
+ood:
+  enabled: true
+  mode: conservative
+  min_nearest_gallery_similarity: 0.80
+  gallery_anchor_similarity: 0.96
+  nearest_mismatch_min_top1: 0.80
+  nearest_mismatch_min_nearest: 0.80
+  conflict_min_visual_score: 0.82
+  long_over_twin_margin: 0.015
+  min_vocaloid_probe: 0.20
+  min_twintails_probe: 0.22
+  conservative_structural_score_floor: 0.85
+  conservative_structural_mismatch_min: 1
+  conservative_structural_attrs:
+    - hair_length
+    - hair_color
+  weapon_probe_threshold: 0.21
+  kimono_probe_threshold: 0.21
+  wings_probe_threshold: 0.21
+  character_conflicts:
+    hatsune_miku:
+      must_have_high:
+        - twintails
+      min_tag_score: 0.22
+
+# anime-seg：通过 rembg isnet-anime（SkyTNT 预训练权重，无需自训）
+segmentation:
+  model: isnet-anime
+
+# 风险阈值（build_index 后可用 04_eval.py 自动校准）
+risk:
+  default_high: 0.82
+  default_medium: 0.72
+
+artifacts_dir: "artifacts"
+
+# Gallery 建库：1.0=仅图片；微调后推荐 0.85（85% 图 + 15% tag 文本）
+gallery:
+  multimodal_alpha: 1.0
+
+# 微调训练默认参数
+finetune:
+  tag_loss_weight: 0.30
+  hard_neg_weight: 0.25
+  hard_neg_margin: 0.35
+  epochs: 4
+  batch_size: 16

@@ -1,0 +1,28 @@
+{
+  "pairs": [
+    ["alice_margatroid", "flandre_scarlet"],
+    ["alice_margatroid", "izayoi_sakuya"],
+    ["alice_margatroid", "artoria_pendragon_(fate)"],
+    ["alice_margatroid", "kirisame_marisa"],
+    ["alice_margatroid", "patchouli_knowledge"],
+    ["alice_margatroid", "remilia_scarlet"],
+    ["konpaku_youmu", "artoria_pendragon_(fate)"],
+    ["konpaku_youmu", "izayoi_sakuya"],
+    ["konpaku_youmu", "hakurei_reimu"],
+    ["konpaku_youmu", "kochiya_sanae"],
+    ["remilia_scarlet", "hatsune_miku"],
+    ["remilia_scarlet", "kirisame_marisa"],
+    ["remilia_scarlet", "flandre_scarlet"],
+    ["kochiya_sanae", "alice_margatroid"],
+    ["kochiya_sanae", "hatsune_miku"],
+    ["flandre_scarlet", "remilia_scarlet"]
+  ],
+  "source": "2026-07-06 ml-researcher — boosted alice/youmu hard negatives from regression Top1 misses",
+  "focus_characters": ["alice_margatroid", "konpaku_youmu"],
+  "finetune_hints": {
+    "hard_neg_weight": 0.35,
+    "hard_neg_margin": 0.40,
+    "epochs": 4,
+    "notes": "alice Top1 20%, youmu 40%; extra pairs vs patchouli/remilia/reimu/sanae"
+  }
+}
