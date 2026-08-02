@@ -6,7 +6,8 @@ venv/
 .cursor/
 artifacts/
 data/splits/
-data/characters/          # junction 挂载，不提交（见 data/README.md）
+data/characters           # junction 挂载，不提交（见 data/README.md）
+data/characters/
 *.faiss
 *.npy
 .DS_Store

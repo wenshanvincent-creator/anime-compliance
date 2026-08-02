@@ -69,3 +69,11 @@ python scripts/03_infer.py --scheme F_max_distinctive --image "test_img\alice_ma
 ## 配置
 
 编辑 `config.yaml` 修改数据路径、模型与阈值。
+
+## Online deploy (GitHub Pages + Render)
+
+See [docs/DEPLOY.md](docs/DEPLOY.md):
+
+1. Upload runtime weights to Hugging Face Hub (`scripts/20_upload_runtime_bundle.py`)
+2. Deploy Docker API on Render (`Dockerfile`, set `RUNTIME_REPO_ID`)
+3. Set `API_BASE` in `deploy/config.js` and enable GitHub Pages (Actions workflow)
