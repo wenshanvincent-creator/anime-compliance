@@ -1,3 +1,51 @@
+﻿# Anime Compliance
+
+Visual similarity and out-of-distribution (OOD) screening tool for original and AI-assisted illustrations. Flags works that closely resemble one of 11 reference characters, assigns a risk level, and points out which regions to modify before publishing.
+
+Developed as my individual research project in the Computer Vision track of **Generation-AI @ Stanford Center at Peking University (SCPKU)** (May–Sep 2026; Advisor: Baitao Gong; overall evaluation 96.1/100, final paper 93/100).
+
+<!-- Drop a screenshot of the risk-flagging UI or example output here:
+![Anime Compliance Demo](docs/demo.png)
+-->
+
+## Motivation
+
+Original creators and illustrators often run into unexpected IP similarity disputes without knowing which specific visual region (hair silhouette, outfit, color palette, pose) triggers the overlap. Simple global cosine similarity either misses local copying or throws too many false alarms on unrelated characters and non-character images (such as landscapes).
+
+## Method
+
+```text
+Input Illustration
+   -> Foreground Segmentation (isolate character from background)
+   -> Regional CLIP Embeddings + Fine-Tuned CLIP Backbone
+   -> Multi-Layer OOD Signals (separate unknown characters & landscapes from 11 reference IPs)
+   -> Geometric Late Fusion -> Risk Level + Region Modification Suggestions
+```
+
+## Key Engineering Finding
+
+- Tightening thresholds to cut false alarms between different IPs caused more landscape / non-character inputs to fail.
+- Adding **geometric late fusion** over regional CLIP + multi-layer OOD signals improved this trade-off: it caught more medium- and high-risk cases and lowered selective rejection while keeping Top-1 accuracy unchanged.
+
+## Scope & Contributions
+
+- **My work:** problem framing, dataset collection, training/evaluation scripts, OOD and late-fusion experiments, and the FastAPI/Python backend.
+- **Frontend & deployment:** frontend scaffolded with Cursor; deployed on GitHub Pages and Render.
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run inference / evaluation (update path to match repo layout)
+# python eval.py --config configs/default.yaml
+```
+
+---
+
+## Previous README
+
 # Anime Compliance（简化版）
 
 针对 11 个参考角色的视觉相似度筛查与修改提示。输出为**风险提示**，非法律侵权判定。
@@ -77,3 +125,4 @@ See [docs/DEPLOY.md](docs/DEPLOY.md):
 1. Upload runtime weights to Hugging Face Hub (`scripts/20_upload_runtime_bundle.py`)
 2. Deploy Docker API on Render (`Dockerfile`, set `RUNTIME_REPO_ID`)
 3. Set `API_BASE` in `deploy/config.js` and enable GitHub Pages (Actions workflow)
+
